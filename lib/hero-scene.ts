@@ -3,6 +3,7 @@ import * as THREE from 'three';
 declare global {
   interface Window {
     setHeroVariant: (v: string) => void;
+    __heroVariant?: string;
   }
 }
 
@@ -268,10 +269,10 @@ export function initHeroScene(canvas: HTMLCanvasElement): () => void {
   // === Variant switching ===
   function setVariant(v: string) {
     Object.entries(groups).forEach(([k, g]) => { g.visible = (k === v); });
-    (window as any).__heroVariant = v;
-    try { localStorage.setItem('heroVariant', v); } catch (e) {}
+    window.__heroVariant = v;
+    try { localStorage.setItem('heroVariant', v); } catch { }
   }
-  const stored = (() => { try { return localStorage.getItem('heroVariant'); } catch (e) { return null; } })();
+  const stored = (() => { try { return localStorage.getItem('heroVariant'); } catch { return null; } })();
   setVariant(stored || 'crystal');
   window.setHeroVariant = setVariant;
 
@@ -300,7 +301,7 @@ export function initHeroScene(canvas: HTMLCanvasElement): () => void {
     mouseC.x += (mouseT.x - mouseC.x) * 0.05;
     mouseC.y += (mouseT.y - mouseC.y) * 0.05;
 
-    const v = (window as any).__heroVariant;
+    const v = window.__heroVariant;
 
     // CRYSTAL
     if (v === 'crystal') {

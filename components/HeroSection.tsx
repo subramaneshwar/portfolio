@@ -11,8 +11,8 @@ export default function HeroSection() {
 
     function onVariantChange(e: Event) {
       const v = (e as CustomEvent<string>).detail;
-      if (typeof window !== 'undefined' && (window as any).setHeroVariant) {
-        (window as any).setHeroVariant(v);
+      if (typeof window !== 'undefined' && window.setHeroVariant) {
+        window.setHeroVariant(v);
       }
     }
     window.addEventListener('heroVariantChange', onVariantChange);

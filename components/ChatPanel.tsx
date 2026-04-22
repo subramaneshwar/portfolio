@@ -75,13 +75,13 @@ export default function ChatPanel() {
       <div className="chat-body" id="chat-body" ref={bodyRef}>
         {messages.map((m, i) => (
           <div key={i} className={`msg ${m.role}`}>
-            {m.role === 'bot' && <div className="avatar">// SR · AI</div>}
+            {m.role === 'bot' && <div className="avatar">{'// SR · AI'}</div>}
             <div className="text">{m.text}</div>
           </div>
         ))}
         {loading && (
           <div className="msg bot">
-            <div className="avatar">// SR · AI</div>
+            <div className="avatar">{'// SR · AI'}</div>
             <div className="text">
               <span className="typing"><span></span><span></span><span></span></span>
             </div>
